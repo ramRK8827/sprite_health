@@ -1,0 +1,8 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Login Result</title></head>
+<body>
+  <h1>Login Result</h1>
+  <p th:if="${success}">Login successful ✅</p>
+  <p th:unless="${success}">Login failed ❌</p>
+  <p><a href="/login">Back to Login</a></p>
+</body></html>

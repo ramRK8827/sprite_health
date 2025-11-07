@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Upload Excel</title>
+</head>
+<body>
+  <h1>Upload Users Excel (.xlsx)</h1>
+  <form method="post" enctype="multipart/form-data" action="/upload-file">
+    <input type="file" name="file" accept=".xlsx" required />
+    <button type="submit">Upload</button>
+  </form>
+  <p>Expected columns (first row header): name, dob(yyyy-MM-dd), email, password, phone, gender, address</p>
+  <div>
+    <ul th:if="${messages}" th:each="m : ${messages}">
+      <li th:text="${m}"></li>
+    </ul>
+  </div>
+  <p><a href="/login">Login Page</a> | <a href="/migrate">Migrate Page</a></p>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Migrate</title></head>
+<body>
+  <h1>Migration</h1>
+  <form method="post" action="/do-migrate">
+    <button type="submit">Migrate All Users to BigQuery (local copy)</button>
+  </form>
+  <p th:if="${migrated}">Migrated <span th:text="${migrated}"></span> records.</p>
+
+  <h2>Users (Datastore equivalent)</h2>
+  <table border="1">
+    <tr><th>ID</th><th>Name</th><th>Email</th><th>DOB</th><th>Phone</th></tr>
+    <tr th:each="u : ${users}">
+      <td th:text="${u.id}"></td>
+      <td th:text="${u.name}"></td>
+      <td th:text="${u.email}"></td>
+      <td th:text="${u.dob}"></td>
+      <td th:text="${u.phone}"></td>
+    </tr>
+  </table>
+
+  <h2>Users in BigQuery (local users_copy)</h2>
+  <table border="1">
+    <tr><th>ID</th><th>Name</th><th>Email</th><th>DOB</th></tr>
+    <tr th:each="c : ${copies}">
+      <td th:text="${c.id}"></td>
+      <td th:text="${c.name}"></td>
+      <td th:text="${c.email}"></td>
+      <td th:text="${c.dob}"></td>
+    </tr>
+  </table>
+
+  <p><a href="/upload">Upload Page</a> | <a href="/login">Login Page</a></p>
+</body></html>
